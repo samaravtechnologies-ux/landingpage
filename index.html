@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp AI Assistant for Sales &amp; Support | growwithaii</title>
+<meta name="description" content="Reply to every WhatsApp lead in seconds. growwithaii builds a WhatsApp assistant that qualifies leads, books calls and hands over to your team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --soft:#f1f5f9;
+  --blue:#2563eb; --blue-dark:#1d4ed8; --tint:#eff6ff;
+  --wa:#25d366; --wa-dark:#075e54;
+  --head:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);color:var(--ink);line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:600}
+a{color:var(--blue)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:84px 0}
+.lead{color:var(--muted);font-size:1.1rem;max-width:56ch}
+
+/* class="ph" marks sample content: replace it with real details before publishing */
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 28px;border:1.5px solid var(--blue);border-radius:999px;background:var(--blue);color:#fff;font:700 1rem var(--body);text-decoration:none;text-align:center;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgb(37 99 235/.25)}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#06281a}
+.btn-wa:hover{background:#1ebe5b;box-shadow:0 8px 20px rgb(37 211 102/.3)}
+.btn-ghost{background:transparent;color:var(--blue)}
+.btn-ghost:hover{color:#fff}
+.btn-block{width:100%}
+.btn svg{flex:none}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgb(255 255 255/.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{font:800 1.45rem var(--head);color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.nav-r{display:flex;align-items:center;gap:22px}
+.phone{color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+header .btn{min-height:44px;padding:8px 22px;font-size:.93rem;white-space:nowrap}
+
+/* Hero */
+.hero{background:radial-gradient(900px 500px at 90% 0,#dbeafe 0,transparent 60%),var(--soft);padding:56px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.hero .wrap>*{min-width:0}
+.badge{display:inline-block;background:#dbeafe;color:#1e3a8a;border-radius:999px;padding:5px 14px;font-size:.83rem;font-weight:700;margin-bottom:18px}
+.hero .lead{margin:20px 0}
+.ticks{list-style:none;display:grid;gap:8px;margin-bottom:30px}
+.ticks li{display:flex;gap:11px}
+.ticks li::before{content:"✓";color:#16a34a;font-weight:700}
+
+/* Forms */
+.card-form{background:#fff;color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 20px 50px rgb(15 23 42/.1);max-width:500px}
+.card-form h2{font-size:1.3rem;font-weight:600;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:.85rem;margin-bottom:5px}
+.field{margin-bottom:14px}
+input,select{width:100%;height:50px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:var(--ink);font:400 1rem var(--body)}
+input:user-invalid,select:user-invalid{border-color:#dc2626}
+.hp{position:absolute;left:-9999px}
+.fine{font-size:.85rem;color:var(--muted);margin:12px 0}
+.status{font-weight:600;font-size:.92rem}
+.status:not(:empty){margin-top:12px}
+
+/* Chat mock */
+.chat{position:sticky;top:104px;width:min(390px,100%);justify-self:center;border-radius:28px;overflow:hidden;background:#efeae2;box-shadow:0 30px 60px rgb(15 23 42/.18)}
+.chat-head{display:flex;align-items:center;gap:12px;background:var(--wa-dark);color:#fff;padding:16px 20px;line-height:1.35}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--wa);color:#06281a;display:grid;place-items:center;font-weight:700;flex:none}
+.chat-head small{display:block;opacity:.85}
+.chat-body{display:flex;flex-direction:column;gap:10px;padding:18px 16px 26px;font-size:.93rem;line-height:1.45}
+.note{align-self:center;background:#fff;color:var(--muted);font-size:.75rem;padding:4px 12px;border-radius:8px}
+.msg{max-width:84%;padding:10px 14px;border-radius:14px;background:#fff;align-self:flex-start;box-shadow:0 1px 1px rgb(0 0 0/.08);animation:pop .4s ease both;animation-delay:calc(var(--i)*.9s)}
+.msg.out{background:#d9fdd3;align-self:flex-end;border-bottom-right-radius:4px}
+.msg:not(.out){border-bottom-left-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+
+/* Stats and logos */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:24px}
+.stat b{display:block;font:800 2.2rem var(--head);color:var(--blue)}
+.stat span{color:var(--muted)}
+.logos{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:18px;align-items:center;margin-top:28px}
+.logos p{font-weight:600;color:var(--muted);font-size:.92rem}
+.logos div{background:var(--soft);border-radius:12px;min-height:64px;padding:8px 10px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--ink);font:600 1rem/1.2 var(--head)}
+.logos svg{flex:none}
+
+/* Problems */
+.pain{padding-top:20px}
+.pain h2{max-width:22ch;margin-bottom:34px}
+.pain .grid3>div{background:#f8fafc;border-radius:16px;padding:26px;border-top:3px solid var(--blue)}
+.pain p,.feature p{color:var(--muted);margin-top:8px}
+
+/* How it works */
+.how{padding-top:0}
+.how .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.video{aspect-ratio:16/10;border-radius:20px;background:var(--ink);color:#cbd5e1;display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden}
+.video i{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:1.4rem}
+.steps{list-style:none;counter-reset:s;display:grid;gap:18px;margin:26px 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:14px}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps p{color:var(--muted)}
+.steps strong{color:var(--ink)}
+
+/* Features */
+.dark{background:var(--ink);color:#fff}
+.dark h2{max-width:24ch;margin-bottom:34px}
+.feature{border:1px solid #293548;border-radius:16px;padding:24px;transition:border-color .2s,background .2s}
+.feature:hover{border-color:#60a5fa;background:#15203a}
+.feature p{color:#cbd5e1}
+
+/* Case study */
+.case{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;background:var(--tint);border-radius:24px;padding:40px;align-items:center}
+.eyebrow{color:#1e3a8a;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+blockquote{font:600 1.6rem/1.3 var(--head);margin:14px 0}
+.case cite{display:block;font-style:normal;color:var(--muted);margin-bottom:16px}
+.results{list-style:none;display:grid;gap:12px}
+.results li{background:#fff;border-radius:14px;padding:18px 20px;color:var(--muted)}
+.results b{font:800 1.5rem var(--head);color:var(--blue);margin-right:6px}
+
+/* Pricing */
+.pricing{padding-top:0}
+.pricing .lead{margin:12px 0 38px}
+.plan{display:flex;flex-direction:column;position:relative;border:1px solid var(--line);border-radius:20px;padding:32px 26px}
+.plan.hot{border:2px solid var(--blue);background:var(--tint)}
+.tag{position:absolute;top:-13px;left:24px;background:var(--blue);color:#fff;border-radius:999px;padding:3px 14px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.price{font:800 2.2rem var(--head);margin-top:10px}
+.price small{font:600 .9rem var(--body);color:var(--muted)}
+.setup{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.plan ul{list-style:none;display:grid;gap:8px;margin-bottom:28px}
+.plan li::before{content:"✓ ";color:#16a34a;font-weight:700}
+.plan .btn{margin-top:auto}
+
+/* FAQ */
+.faq{background:#f8fafc}
+.faq .wrap{max-width:780px}
+.faq h2{margin-bottom:22px}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:20px;padding:20px 0;cursor:pointer;list-style:none;font:600 1.1rem var(--head)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);padding-bottom:20px}
+
+/* Final CTA + footer */
+.final{background:var(--blue);color:#fff}
+.final .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.final .wrap>p,.final .lead{color:#fff}
+.final .lead{margin-top:16px}
+.final .card-form{justify-self:end;width:100%;max-width:440px}
+.final .btn-wa{margin-top:10px}
+footer{background:var(--ink);color:#cbd5e1;padding:44px 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px}
+footer .logo{color:#fff}
+footer a{color:#93c5fd}
+
+/* Floating WhatsApp */
+.float{position:fixed;right:20px;bottom:20px;z-index:30;box-shadow:0 10px 26px rgb(0 0 0/.22);white-space:nowrap}
+
+/* Visual polish */
+:root{--grad:linear-gradient(120deg,#2563eb,#7c3aed);--shadow:0 18px 40px rgb(37 99 235/.14)}
+.grad{background:linear-gradient(100deg,#2563eb,#7c3aed 55%,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.btn:not(.btn-wa):not(.btn-ghost){background:var(--grad);border-color:transparent;background-origin:border-box}
+.btn:not(.btn-wa):not(.btn-ghost):hover{filter:brightness(1.08)}
+.btn-ghost:hover{background:var(--blue)}
+
+.hero{position:relative;isolation:isolate;background:radial-gradient(700px 480px at 88% 8%,#ddd6fe 0,transparent 65%),radial-gradient(640px 460px at 0 0,#dbeafe 0,transparent 65%),radial-gradient(560px 420px at 70% 100%,#ccfbf1 0,transparent 65%),#f8fafc}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgb(37 99 235/.16) 1px,transparent 1.5px) 0 0/24px 24px;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.badge{background:#fff;border:1px solid #c7d2fe;box-shadow:0 4px 14px rgb(37 99 235/.1)}
+.ticks li::before{flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:#dcfce7;font-size:.75rem;display:grid;place-items:center}
+.card-form{border:1px solid #e0e7ff;box-shadow:0 24px 60px rgb(49 46 129/.14)}
+input,select{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgb(37 99 235/.14)}
+.chat{border:6px solid var(--ink);border-radius:36px;box-shadow:0 40px 80px rgb(49 46 129/.25)}
+.chat-body{background:radial-gradient(rgb(7 94 84/.07) 1px,transparent 1.5px) 0 0/18px 18px}
+
+.stat,.pain .grid3>div,.plan{background:#fff;box-shadow:0 4px 18px rgb(15 23 42/.05);transition:transform .2s,box-shadow .2s}
+.stat:hover,.pain .grid3>div:hover,.plan:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.stat{text-align:center}
+.stat b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b .ph{-webkit-text-fill-color:var(--blue)}
+
+.pain .grid3>div{border:1px solid var(--line);border-top:3px solid var(--blue)}
+.pain .grid3>div::before,.feature::before{display:grid;place-items:center;width:52px;height:52px;margin-bottom:16px;border-radius:14px;background:#eef2ff;font-size:1.5rem}
+.pain .grid3>div:nth-child(1)::before{content:"⏱️"}
+.pain .grid3>div:nth-child(2)::before{content:"🔁"}
+.pain .grid3>div:nth-child(3)::before{content:"🔔"}
+.feature:nth-child(1)::before{content:"🤖"}
+.feature:nth-child(2)::before{content:"🎯"}
+.feature:nth-child(3)::before{content:"📅"}
+.feature:nth-child(4)::before{content:"📣"}
+.feature:nth-child(5)::before{content:"🛟"}
+.feature:nth-child(6)::before{content:"🤝"}
+
+.video{background:radial-gradient(circle at 30% 20%,#312e81,var(--ink) 70%);box-shadow:var(--shadow)}
+.video i{background:var(--grad);box-shadow:0 0 0 12px rgb(255 255 255/.08)}
+.steps li{position:relative}
+.steps li::before{background:var(--grad)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:-14px;width:2px;background:#c7d2fe}
+
+.dark{background:radial-gradient(700px 400px at 100% 0,rgb(124 58 237/.3),transparent 70%),radial-gradient(700px 400px at 0 100%,rgb(37 99 235/.25),transparent 70%),var(--ink)}
+.feature{background:rgb(255 255 255/.04);transition:border-color .2s,background .2s,transform .2s}
+.feature:hover{transform:translateY(-6px);background:rgb(255 255 255/.08);border-color:#a78bfa}
+.feature::before{background:rgb(255 255 255/.1)}
+
+.case{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #e0e7ff}
+.results li{box-shadow:0 8px 22px rgb(49 46 129/.08)}
+.plan.hot{background:linear-gradient(#f5f7ff,#fff);box-shadow:var(--shadow)}
+.tag{background:var(--grad)}
+details p{max-width:66ch}
+summary:hover{color:var(--blue)}
+.final{background:radial-gradient(600px 400px at 0 0,rgb(255 255 255/.16),transparent 70%),linear-gradient(120deg,#1d4ed8,#6d28d9)}
+
+@supports (animation-timeline:view()){
+  .stat,.pain .grid3>div,.feature,.plan,.case{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+@keyframes rise{from{opacity:0;translate:0 28px}}
+
+@media (max-width:900px){
+  .hero .wrap,.how .wrap,.final .wrap,.case{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .chat{position:static}
+  .card-form{max-width:none}
+  .final .card-form{justify-self:stretch;max-width:none}
+  .logos{grid-template-columns:repeat(2,1fr)}
+  .logos p{grid-column:1/-1}
+  .plan.hot{order:-1}
+  section{padding:60px 0}
+  .pain{padding-top:10px}
+  .how,.pricing{padding-top:0}
+}
+@media (max-width:620px){
+  .phone{display:none}
+  .logo{font-size:1.2rem}
+  header .btn{padding:8px 16px;font-size:.85rem}
+  .card-form,.case{padding:22px}
+  body{padding-bottom:76px}
+  .float{left:12px;right:12px;bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">grow<span>with</span>aii</a>
+    <div class="nav-r">
+      <a class="phone" href="tel:+918398949395">+91 83989 49395</a>
+      <a class="btn" href="#audit">Get my free audit</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="badge">WhatsApp Business AI for sales and support</p>
+      <h1>Reply to every WhatsApp lead in <span class="grad">seconds</span>, even at <span class="grad">11 pm</span></h1>
+      <p class="lead">We build a WhatsApp assistant that answers instantly, qualifies the lead, books the call and hands over to your team.</p>
+      <ul class="ticks">
+        <li>Runs on the official WhatsApp Business Platform</li>
+        <li>Connects to your CRM, calendar and payment links</li>
+        <li>Your team can take over any chat in one tap</li>
+      </ul>
+
+      <form class="card-form lead-form" id="audit">
+        <h2>Get a free lead-response audit and live demo in 24 hours</h2>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" required pattern="[0-9+ \-]{10,16}" title="Enter a 10-digit number, with or without +91">
+        </div>
+        <div class="field">
+          <label for="business">Your business</label>
+          <select id="business" name="business" required>
+            <option value="">Choose one</option>
+            <option>Real estate</option>
+            <option>Education</option>
+            <option>Healthcare</option>
+            <option>E-commerce</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-block" type="submit">Get my free audit and demo</button>
+        <p class="fine">No spam and no obligation. Prefer to talk now?</p>
+        <a class="btn btn-wa btn-block wa-link" href="https://wa.me/918398949395">Chat with us on WhatsApp</a>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+
+    <div class="chat" aria-label="Sample WhatsApp conversation">
+      <div class="chat-head">
+        <div class="avatar">AI</div>
+        <div><strong>Your Business</strong><small>AI assistant, online</small></div>
+      </div>
+      <div class="chat-body">
+        <p class="note">Sample conversation (illustrative)</p>
+        <p class="msg" style="--i:0">Hi, what is the price for a 2BHK?</p>
+        <p class="msg out" style="--i:1">Hi! Thanks for reaching out. Are you looking to buy or rent?</p>
+        <p class="msg" style="--i:2">Buy. Budget around 80 lakh.</p>
+        <p class="msg out" style="--i:3">Great. Here are 3 matching options. Want a site visit this Saturday?</p>
+        <p class="msg" style="--i:4">Yes, 11 am.</p>
+        <p class="msg out" style="--i:5">Booked: Saturday, 11:00 am. An advisor will call you 30 minutes before.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid3">
+      <div class="stat"><b><span class="ph" style="color:inherit">10 sec</span></b><span>average first reply on our own WhatsApp line</span></div>
+      <div class="stat"><b><span class="ph" style="color:inherit">72%</span></b><span>of enquiries qualified without a human</span></div>
+      <div class="stat"><b><span class="ph" style="color:inherit">7 days</span></b><span>typical time from sign-up to going live</span></div>
+    </div>
+    <div class="logos">
+      <p>Used by teams in real estate, education, healthcare and e-commerce</p>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="#2563eb" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span class="ph">Nestora Homes</span></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="#7c3aed" aria-hidden="true"><path d="M12 3 1 9l11 6 11-6zM5 13v5c4 4 10 4 14 0v-5l-7 4z"/></svg><span class="ph">Vidyora Academy</span></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="#0d9488" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span class="ph">Medivya Clinic</span></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="#ea580c" aria-hidden="true"><path d="M8 7a4 4 0 0 1 8 0h4l-1 14H5L4 7zm2 0h4a2 2 0 0 0-4 0z"/></svg><span class="ph">Kartloom</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pain">
+  <div class="wrap">
+    <h2>You paid for that lead. Then nobody answered for 3 hours.</h2>
+    <div class="grid3">
+      <div><h3>Slow replies lose leads</h3><p>Buyers message several businesses and talk to whoever answers first.</p></div>
+      <div><h3>Your team repeats itself</h3><p>Prices, timings, locations, brochures: the same ten questions, all day.</p></div>
+      <div><h3>Follow-ups get forgotten</h3><p>Without reminders, warm leads go cold before anyone calls back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <!-- Replace this block with your <video controls> or YouTube <iframe> -->
+    <div class="video"><div><i aria-hidden="true">▶</i><span class="ph">Demo video, 60 to 90 seconds</span></div></div>
+    <div>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><p><strong>A customer messages you.</strong> From an ad, your website or a QR code.</p></li>
+        <li><p><strong>The assistant replies instantly.</strong> It answers questions and asks what you need to qualify them.</p></li>
+        <li><p><strong>It books, sends links and updates your CRM.</strong> Appointments and payment links, no copy-paste.</p></li>
+        <li><p><strong>Your team takes over.</strong> Hot leads and tricky questions go to a person with the full chat.</p></li>
+      </ol>
+      <a class="btn" href="#audit">Get my free audit</a>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>Everything your WhatsApp needs to turn chats into customers</h2>
+    <div class="grid3">
+      <div class="feature"><h3>AI chatbot, 24/7</h3><p>Answers the questions customers ask most, in their language.</p></div>
+      <div class="feature"><h3>Lead capture and qualification</h3><p>Collects budget, need and timing, then scores the lead for your team.</p></div>
+      <div class="feature"><h3>Appointment booking</h3><p>Offers slots, confirms the booking and sends reminders.</p></div>
+      <div class="feature"><h3>Follow-ups and campaigns</h3><p>Approved message templates to people who opted in.</p></div>
+      <div class="feature"><h3>Support automation</h3><p>Order status, FAQs and payment links without a ticket.</p></div>
+      <div class="feature"><h3>Human handoff</h3><p>One tap for your team to step in, with the whole conversation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap case">
+    <div>
+      <p class="eyebrow">Case study: <span class="ph">Client name</span>, <span class="ph">Industry</span></p>
+      <blockquote>“<span class="ph">Client quote about what changed after the WhatsApp assistant went live.</span>”</blockquote>
+      <cite><span class="ph">Name, Role, Company</span></cite>
+      <a href="#">Read the full case study</a>
+    </div>
+    <ul class="results">
+      <li><b class="ph">45</b>more qualified leads per month</li>
+      <li><b class="ph">10 sec</b>average first reply, down from <span class="ph">25 min</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <h2>Simple plans, no surprises</h2>
+    <p class="lead">Meta bills WhatsApp conversation charges separately. We estimate them for you before you start.</p>
+    <div class="grid3">
+      <div class="plan">
+        <h3>Starter</h3>
+        <p class="price"><span class="ph">₹2,999</span> <small>/ month</small></p>
+        <p class="setup">Setup: <span class="ph">₹4,999</span></p>
+        <ul><li>FAQ and lead-capture assistant</li><li>1 WhatsApp number</li><li>Human handoff</li><li>Email support</li></ul>
+        <a class="btn btn-ghost" href="#audit">Get started</a>
+      </div>
+      <div class="plan hot">
+        <span class="tag">Most chosen</span>
+        <h3>Growth</h3>
+        <p class="price"><span class="ph">₹6,999</span> <small>/ month</small></p>
+        <p class="setup">Setup: <span class="ph">₹9,999</span></p>
+        <ul><li>Everything in Starter</li><li>Qualification and booking</li><li>CRM and calendar integration</li><li>Follow-up campaigns</li><li>Priority support</li></ul>
+        <a class="btn" href="#audit">Get started</a>
+      </div>
+      <div class="plan">
+        <h3>Custom</h3>
+        <p class="price">Let's talk</p>
+        <p class="setup">For multi-team or multi-number setups</p>
+        <ul><li>Custom flows and integrations</li><li>Multiple numbers and teams</li><li>Reporting dashboard</li><li>Dedicated manager</li></ul>
+        <a class="btn btn-ghost wa-link" href="https://wa.me/918398949395?text=Hi%2C%20I%27d%20like%20to%20book%20a%20call%20about%20a%20custom%20plan.">Book a call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Questions before you book</h2>
+    <details open><summary>How fast can it go live?</summary><p>Most setups go live in <span class="ph">7</span> days. We build the flows, connect your tools and test them with you before launch.</p></details>
+    <details><summary>Will my number get banned?</summary><p>We build on the official WhatsApp Business Platform, not on unofficial bulk-sending tools, and campaigns go only to people who opted in, using approved templates. Meta can still restrict a number that breaks its policies or gets many blocks and reports, so we set up your messaging to avoid that.</p></details>
+    <details><summary>Does it replace my team?</summary><p>No. It handles first replies and repeat questions. Hot leads and tricky questions go to your team with the full chat, and they can take over at any time.</p></details>
+    <details><summary>What does it cost?</summary><p>A monthly plan plus a one-time setup fee, shown above. Meta's WhatsApp conversation charges are billed separately, and we estimate them for you before you start.</p></details>
+    <details><summary>Can I try it first?</summary><p>Yes. Ask for the free audit and we'll show you a live demo of the assistant for your business.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div>
+      <h2>Stop losing leads to slow replies</h2>
+      <p class="lead">Get a free audit of how fast you reply today, plus a live demo of the assistant for your business. <span class="ph">5</span> onboarding slots are open in January.</p>
+    </div>
+    <form class="card-form lead-form">
+      <div class="field">
+        <label for="name2">Your name</label>
+        <input id="name2" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="phone2">WhatsApp number</label>
+        <input id="phone2" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" required pattern="[0-9+ \-]{10,16}" title="Enter a 10-digit number, with or without +91">
+      </div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-block" type="submit">Get my free audit and demo</button>
+      <a class="btn btn-wa btn-block wa-link" href="https://wa.me/918398949395">Chat with us on WhatsApp</a>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top">grow<span>with</span>aii</a><p>Pataudi, Gurugram</p></div>
+    <div>
+      <p>Mon to Sat, 9 AM to 6 PM</p>
+      <p><a href="tel:+918398949395">+91 83989 49395</a> · <a href="mailto:info@growwithaii.com">info@growwithaii.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-wa float wa-link" href="https://wa.me/918398949395">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+  Chat on WhatsApp
+</a>
+
+<script>
+// Paste your CRM, Google Apps Script or form-service URL here to receive leads.
+// While it is empty, the form opens WhatsApp with the details pre-filled.
+const FORM_ENDPOINT = "";
+const WA_NUMBER = "918398949395";
+
+document.querySelectorAll(".lead-form").forEach(form => {
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (data.get("website")) return; // spam bot
+    data.delete("website");
+    // Keep ad attribution (utm_source, utm_campaign, gclid, fbclid)
+    new URLSearchParams(location.search).forEach((v, k) => {
+      if (/^(utm_|gclid|fbclid)/.test(k)) data.append(k, v);
+    });
+
+    const status = form.querySelector(".status");
+    const button = form.querySelector("button");
+
+    if (!FORM_ENDPOINT) {
+      const lines = ["Hi, I'd like a free lead-response audit and demo.",
+        "Name: " + data.get("name"),
+        "WhatsApp: " + data.get("phone")];
+      if (data.get("business")) lines.push("Business: " + data.get("business"));
+      status.textContent = "Press send in WhatsApp to finish your request.";
+      location.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      status.textContent = "Thank you. We'll contact you on WhatsApp.";
+    } catch {
+      status.textContent = "That didn't send. Please use the WhatsApp button or call +91 83989 49395.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>
