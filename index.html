@@ -246,6 +246,20 @@ summary:hover{color:var(--blue)}
   body{padding-bottom:76px}
   .float{left:12px;right:12px;bottom:12px}
 }
+/* Small laptops and tablets */
+@media (min-width:621px) and (max-width:1100px){
+  .logos{grid-template-columns:repeat(4,1fr)}
+  .logos p{grid-column:1/-1;text-align:center}
+  .logos div{flex-direction:column;text-align:center;font-size:.9rem}
+}
+@media (min-width:700px) and (max-width:900px){
+  .grid3{grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid3 .plan{padding:28px 18px}
+  .plan.hot{order:0}
+}
+@media (min-width:621px) and (max-width:900px){
+  .hero .wrap>div:first-child,.video,.final .card-form{width:100%;max-width:560px;justify-self:center}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
