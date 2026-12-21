@@ -118,17 +118,7 @@ input:user-invalid,select:user-invalid{border-color:#dc2626}
 .feature:hover{border-color:#60a5fa;background:#15203a}
 .feature p{color:#cbd5e1}
 
-/* Case study */
-.case{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;background:var(--tint);border-radius:24px;padding:40px;align-items:center}
-.eyebrow{color:#1e3a8a;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
-blockquote{font:600 1.6rem/1.3 var(--head);margin:14px 0}
-.case cite{display:block;font-style:normal;color:var(--muted);margin-bottom:16px}
-.results{list-style:none;display:grid;gap:12px}
-.results li{background:#fff;border-radius:14px;padding:18px 20px;color:var(--muted)}
-.results b{font:800 1.5rem var(--head);color:var(--blue);margin-right:6px}
-
 /* Pricing */
-.pricing{padding-top:0}
 .pricing .lead{margin:12px 0 38px}
 .plan{display:flex;flex-direction:column;position:relative;border:1px solid var(--line);border-radius:20px;padding:32px 26px}
 .plan.hot{border:2px solid var(--blue);background:var(--tint)}
@@ -158,7 +148,7 @@ details p{color:var(--muted);padding-bottom:20px}
 .final .lead{margin-top:16px}
 .final .card-form{justify-self:end;width:100%;max-width:440px}
 .final .btn-wa{margin-top:10px}
-footer{background:var(--ink);color:#cbd5e1;padding:44px 0;font-size:.95rem}
+footer{background:var(--ink);color:#cbd5e1;padding:44px 0 92px;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px}
 footer .logo{color:#fff}
 footer a{color:#93c5fd}
@@ -212,8 +202,6 @@ input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgb(37 99
 .feature:hover{transform:translateY(-6px);background:rgb(255 255 255/.08);border-color:#a78bfa}
 .feature::before{background:rgb(255 255 255/.1)}
 
-.case{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #e0e7ff}
-.results li{box-shadow:0 8px 22px rgb(49 46 129/.08)}
 .plan.hot{background:linear-gradient(#f5f7ff,#fff);box-shadow:var(--shadow)}
 .tag{background:var(--grad)}
 details p{max-width:66ch}
@@ -221,12 +209,12 @@ summary:hover{color:var(--blue)}
 .final{background:radial-gradient(600px 400px at 0 0,rgb(255 255 255/.16),transparent 70%),linear-gradient(120deg,#1d4ed8,#6d28d9)}
 
 @supports (animation-timeline:view()){
-  .stat,.pain .grid3>div,.feature,.plan,.case{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .stat,.pain .grid3>div,.feature,.plan{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 60%}
 }
 @keyframes rise{from{opacity:0;translate:0 28px}}
 
 @media (max-width:900px){
-  .hero .wrap,.how .wrap,.final .wrap,.case{grid-template-columns:1fr}
+  .hero .wrap,.how .wrap,.final .wrap{grid-template-columns:1fr}
   .grid3{grid-template-columns:1fr}
   .chat{position:static}
   .card-form{max-width:none}
@@ -236,14 +224,17 @@ summary:hover{color:var(--blue)}
   .plan.hot{order:-1}
   section{padding:60px 0}
   .pain{padding-top:10px}
-  .how,.pricing{padding-top:0}
+  .how{padding-top:0}
 }
 @media (max-width:620px){
   .phone{display:none}
   .logo{font-size:1.2rem}
   header .btn{padding:8px 16px;font-size:.85rem}
-  .card-form,.case{padding:22px}
-  body{padding-bottom:76px}
+  .card-form{padding:22px}
+  footer{padding:36px 0 calc(92px + env(safe-area-inset-bottom));text-align:center}
+  footer .wrap{flex-direction:column;align-items:center;gap:18px}
+  footer a:not(.logo){display:block;padding:4px 0;overflow-wrap:anywhere}
+  footer .sep{display:none}
   .float{left:12px;right:12px;bottom:12px}
 }
 /* Small laptops and tablets */
@@ -398,21 +389,6 @@ summary:hover{color:var(--blue)}
   </div>
 </section>
 
-<section>
-  <div class="wrap case">
-    <div>
-      <p class="eyebrow">Case study: <span class="ph">Client name</span>, <span class="ph">Industry</span></p>
-      <blockquote>“<span class="ph">Client quote about what changed after the WhatsApp assistant went live.</span>”</blockquote>
-      <cite><span class="ph">Name, Role, Company</span></cite>
-      <a href="#">Read the full case study</a>
-    </div>
-    <ul class="results">
-      <li><b class="ph">45</b>more qualified leads per month</li>
-      <li><b class="ph">10 sec</b>average first reply, down from <span class="ph">25 min</span></li>
-    </ul>
-  </div>
-</section>
-
 <section class="pricing">
   <div class="wrap">
     <h2>Simple plans, no surprises</h2>
@@ -485,7 +461,7 @@ summary:hover{color:var(--blue)}
     <div><a class="logo" href="#top">grow<span>with</span>aii</a><p>Pataudi, Gurugram</p></div>
     <div>
       <p>Mon to Sat, 9 AM to 6 PM</p>
-      <p><a href="tel:+918398949395">+91 83989 49395</a> · <a href="mailto:info@growwithaii.com">info@growwithaii.com</a></p>
+      <p><a href="tel:+918398949395">+91 83989 49395</a><span class="sep"> · </span><a href="mailto:info@growwithaii.com">info@growwithaii.com</a></p>
     </div>
   </div>
 </footer>
