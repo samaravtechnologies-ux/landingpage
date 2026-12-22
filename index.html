@@ -89,9 +89,14 @@ input:user-invalid,select:user-invalid{border-color:#dc2626}
 .stat{border:1px solid var(--line);border-radius:16px;padding:24px}
 .stat b{display:block;font:800 2.2rem var(--head);color:var(--blue)}
 .stat span{color:var(--muted)}
-.logos{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:18px;align-items:center;margin-top:28px}
-.logos p{font-weight:600;color:var(--muted);font-size:.92rem}
-.logos div{background:var(--soft);border-radius:12px;min-height:64px;padding:8px 10px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--ink);font:600 1rem/1.2 var(--head)}
+.logos{margin-top:32px}
+.logos p{font-weight:600;color:var(--muted);font-size:.92rem;text-align:center;margin-bottom:18px}
+.marquee{overflow:hidden;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:scroll-x 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-set{display:flex;flex:none;gap:18px;padding-right:18px}
+.logo-item{flex:none;display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 26px;background:var(--soft);border-radius:12px;color:var(--ink);font:600 1rem/1.2 var(--head);white-space:nowrap}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
 .logos svg{flex:none}
 
 /* Problems */
@@ -118,18 +123,43 @@ input:user-invalid,select:user-invalid{border-color:#dc2626}
 .feature:hover{border-color:#60a5fa;background:#15203a}
 .feature p{color:#cbd5e1}
 
-/* Case study */
-.case-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:stretch;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #e0e7ff;border-radius:28px;padding:44px}
-.case-wrap>*{min-width:0}
-.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#1e3a8a;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
-.case-wrap h2{margin:14px 0 18px;font-size:clamp(1.6rem,3vw,2.1rem)}
-.case-story{display:grid;gap:14px;color:var(--muted)}
-.case-story strong{color:var(--ink)}
-blockquote{position:relative;margin:26px 0 0;padding:20px 22px 20px 26px;background:#fff;border-left:4px solid #7c3aed;border-radius:0 16px 16px 0;font:600 1.15rem/1.45 var(--head);box-shadow:0 8px 22px rgb(49 46 129/.08)}
-blockquote cite{display:block;margin-top:12px;font:500 .9rem var(--body);font-style:normal;color:var(--muted)}
-.results{list-style:none;display:grid;gap:14px;align-content:center}
-.results li{display:grid;gap:2px;background:#fff;border-radius:18px;padding:20px 24px;color:var(--muted);box-shadow:0 8px 22px rgb(49 46 129/.08)}
-.results b{font:800 2.3rem/1.1 var(--head);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Blog slider */
+.eyebrow{color:#4f46e5;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.blog-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}
+.blog-head h2{max-width:20ch}
+.blog-head .lead{margin-top:10px}
+.arrows{display:flex;gap:10px;flex:none}
+.arrow{display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s,opacity .15s}
+.arrow:hover:not(:disabled){background:var(--grad);border-color:transparent;color:#fff}
+.arrow:disabled{opacity:.35;cursor:default}
+.slider{--gap:22px;--per:3;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 26px;margin:0 -4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.slider::-webkit-scrollbar{display:none}
+.post{flex:0 0 calc((100% - var(--gap)*(var(--per) - 1))/var(--per));scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgb(15 23 42/.05);transition:transform .2s,box-shadow .2s}
+.post:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cover{position:relative;display:grid;place-items:center;height:130px;background:var(--c,var(--grad))}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(rgb(255 255 255/.28) 1px,transparent 1.5px) 0 0/18px 18px;-webkit-mask-image:linear-gradient(135deg,#000,transparent 70%);mask-image:linear-gradient(135deg,#000,transparent 70%)}
+.cover svg{position:relative;width:44px;height:44px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 12px rgb(0 0 0/.2))}
+.post-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px}
+.post-cat{align-self:flex-start;background:#eef2ff;color:#3730a3;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700}
+.post h3{margin:14px 0 8px;font-size:1.2rem;line-height:1.25}
+.post{position:relative}
+.post p{color:var(--muted);font-size:.95rem}
+.blog{padding:72px 0}
+.metric{position:relative;color:#fff;text-align:center;font:800 3rem/1 var(--head);text-shadow:0 4px 14px rgb(0 0 0/.2)}
+.metric small{display:block;margin-top:6px;font:600 .85rem var(--body);letter-spacing:.02em;opacity:.92}
+.post .by{margin-top:auto;padding-top:14px;font-size:.85rem;font-weight:600;color:var(--ink)}
+.cases .cover{height:88px}
+.cases .cover::before{background:radial-gradient(rgb(37 99 235/.14) 1px,transparent 1.5px) 0 0/16px 16px}
+.cases .metric{color:var(--ink);font-size:2.1rem;text-shadow:none}
+.cases .metric small{margin-top:4px;font-size:.78rem;color:#334155;opacity:1}
+.cases .post{border-radius:18px}
+.cases .post-body{padding:16px 18px 18px}
+.cases .post h3{margin:10px 0 4px;font-size:1.05rem}
+.cases .post p{font-size:.9rem}
+.cases .post .by{padding-top:10px;font-size:.8rem;color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#cbd5e1;cursor:pointer;transition:width .2s,background .2s}
+.dots button[aria-current="true"]{width:26px;background:var(--blue)}
 /* Pricing */
 .pricing .lead{margin:12px 0 38px}
 .plan{display:flex;flex-direction:column;position:relative;border:1px solid var(--line);border-radius:20px;padding:32px 26px}
@@ -221,30 +251,30 @@ summary:hover{color:var(--blue)}
 .final{background:radial-gradient(600px 400px at 0 0,rgb(255 255 255/.16),transparent 70%),linear-gradient(120deg,#1d4ed8,#6d28d9)}
 
 @supports (animation-timeline:view()){
-  .stat,.pain .grid3>div,.feature,.plan,.case-wrap{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .stat,.pain .grid3>div,.feature,.plan,.blog-head{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 60%}
 }
 @keyframes rise{from{opacity:0;translate:0 28px}}
 
 @media (max-width:900px){
-  .hero .wrap,.how .wrap,.final .wrap,.case-wrap{grid-template-columns:1fr}
+  .hero .wrap,.how .wrap,.final .wrap{grid-template-columns:1fr}
   .grid3{grid-template-columns:1fr}
   .chat{position:static}
   .card-form{max-width:none}
   .final .card-form{justify-self:stretch;max-width:none}
-  .logos{grid-template-columns:repeat(2,1fr)}
-  .logos p{grid-column:1/-1}
   .plan.hot{order:-1}
   section{padding:60px 0}
   .pain{padding-top:10px}
   .how{padding-top:0}
 }
 @media (max-width:620px){
+  .slider{--per:1;--gap:14px}
+  .post{flex-basis:86%}
+  .blog-head{align-items:start}
+  .arrows{display:none}
   .phone{display:none}
   .logo{font-size:1.2rem}
   header .btn{padding:8px 16px;font-size:.85rem}
   .card-form{padding:22px}
-  .case-wrap{padding:24px;border-radius:22px}
-  .results b{font-size:2rem}
   footer{padding:36px 0 calc(92px + env(safe-area-inset-bottom));text-align:center}
   footer .wrap{flex-direction:column;align-items:center;gap:18px}
   footer a:not(.logo){display:block;padding:4px 0;overflow-wrap:anywhere}
@@ -253,9 +283,7 @@ summary:hover{color:var(--blue)}
 }
 /* Small laptops and tablets */
 @media (min-width:621px) and (max-width:1100px){
-  .logos{grid-template-columns:repeat(4,1fr)}
-  .logos p{grid-column:1/-1;text-align:center}
-  .logos div{flex-direction:column;text-align:center;font-size:.9rem}
+  .slider{--per:2}
 }
 @media (min-width:700px) and (max-width:900px){
   .grid3{grid-template-columns:repeat(3,1fr);gap:14px}
@@ -268,6 +296,9 @@ summary:hover{color:var(--blue)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .marquee-track{width:auto;flex-wrap:wrap;justify-content:center}
+  .marquee-set[aria-hidden]{display:none}
 }
 </style>
 </head>
@@ -351,10 +382,12 @@ summary:hover{color:var(--blue)}
     </div>
     <div class="logos">
       <p>Used by teams in real estate, education, healthcare and e-commerce</p>
-      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="#2563eb" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span class="ph">Nestora Homes</span></div>
-      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="#7c3aed" aria-hidden="true"><path d="M12 3 1 9l11 6 11-6zM5 13v5c4 4 10 4 14 0v-5l-7 4z"/></svg><span class="ph">Vidyora Academy</span></div>
-      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="#0d9488" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span class="ph">Medivya Clinic</span></div>
-      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="#ea580c" aria-hidden="true"><path d="M8 7a4 4 0 0 1 8 0h4l-1 14H5L4 7zm2 0h4a2 2 0 0 0-4 0z"/></svg><span class="ph">Kartloom</span></div>
+      <div class="marquee" aria-label="Our clients">
+        <div class="marquee-track">
+          <div class="marquee-set"><div class="logo-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="#2563eb" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span class="ph">Nestora Homes</span></div><div class="logo-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="#7c3aed" aria-hidden="true"><path d="M12 3 1 9l11 6 11-6zM5 13v5c4 4 10 4 14 0v-5l-7 4z"/></svg><span class="ph">Vidyora Academy</span></div><div class="logo-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0d9488" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span class="ph">Medivya Clinic</span></div><div class="logo-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="#ea580c" aria-hidden="true"><path d="M8 7a4 4 0 0 1 8 0h4l-1 14H5L4 7zm2 0h4a2 2 0 0 0-4 0z"/></svg><span class="ph">Kartloom</span></div></div>
+          <div class="marquee-set" aria-hidden="true"><div class="logo-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="#2563eb" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span class="ph">Nestora Homes</span></div><div class="logo-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="#7c3aed" aria-hidden="true"><path d="M12 3 1 9l11 6 11-6zM5 13v5c4 4 10 4 14 0v-5l-7 4z"/></svg><span class="ph">Vidyora Academy</span></div><div class="logo-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0d9488" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span class="ph">Medivya Clinic</span></div><div class="logo-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="#ea580c" aria-hidden="true"><path d="M8 7a4 4 0 0 1 8 0h4l-1 14H5L4 7zm2 0h4a2 2 0 0 0-4 0z"/></svg><span class="ph">Kartloom</span></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -401,25 +434,58 @@ summary:hover{color:var(--blue)}
   </div>
 </section>
 
-<section class="case-study" id="case-study">
+<section class="blog cases" id="case-study">
   <div class="wrap">
-    <!-- SAMPLE: invented client and figures. Replace with a real client (with their permission), then delete the sample-tag. -->
-    <div class="case-wrap">
+    <div class="blog-head">
       <div>
-        <p class="eyebrow">Case study</p>
-        <h2>How Nestora Homes stopped losing property enquiries after office hours</h2>
-        <div class="case-story">
-          <p><strong>The problem.</strong> Most enquiries from property ads arrived in the evening. By the time the sales team replied the next morning, buyers had already booked visits elsewhere.</p>
-          <p><strong>What we built.</strong> A WhatsApp assistant that answers pricing questions, asks budget and location, shares matching listings and books site visits straight into the sales team's calendar.</p>
-        </div>
-        <blockquote>“We used to wake up to 30 unanswered messages. Now the visits are already booked.”<cite>Sample name, Sales Head, Nestora Homes</cite></blockquote>
+        <p class="eyebrow">Case studies</p>
+        <h2>How businesses like yours use it</h2>
       </div>
-      <ul class="results">
-        <li><b>3x</b>more site visits booked per month</li>
-        <li><b>10 sec</b>average first reply, down from 4 hours</li>
-        <li><b>68%</b>of enquiries qualified without a human</li>
-      </ul>
+        <div class="arrows">
+          <button class="arrow" type="button" data-dir="-1" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="arrow" type="button" data-dir="1" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
     </div>
+    <!-- SAMPLE: the clients, quotes and results below are invented examples. Replace with real clients (with their permission). -->
+    <div class="slider" tabindex="0" aria-label="Case studies, scroll sideways">
+      <article class="post">
+        <div class="cover" style="--c:linear-gradient(135deg,#dbeafe,#ede9fe)"><div class="metric">3x<small>more site visits</small></div></div>
+        <div class="post-body">
+          <span class="post-cat">Real estate</span>
+          <h3>Nestora Homes</h3>
+          <p>Evening enquiries went unanswered. Now the assistant qualifies buyers and books site visits.</p>
+          <p class="by">Sales Head, Nestora Homes</p>
+        </div>
+      </article>
+      <article class="post">
+        <div class="cover" style="--c:linear-gradient(135deg,#ccfbf1,#dbeafe)"><div class="metric">+40%<small>more admissions</small></div></div>
+        <div class="post-body">
+          <span class="post-cat">Education</span>
+          <h3>Vidyora Academy</h3>
+          <p>Parents asked the same fee questions all day. Now they get instant answers and a booked call.</p>
+          <p class="by">Admissions Lead, Vidyora Academy</p>
+        </div>
+      </article>
+      <article class="post">
+        <div class="cover" style="--c:linear-gradient(135deg,#fae8ff,#ffe4e6)"><div class="metric">-35%<small>fewer no-shows</small></div></div>
+        <div class="post-body">
+          <span class="post-cat">Healthcare</span>
+          <h3>Medivya Clinic</h3>
+          <p>Missed appointments cost money. Booking and reminders now happen inside WhatsApp.</p>
+          <p class="by">Operations Manager, Medivya Clinic</p>
+        </div>
+      </article>
+      <article class="post">
+        <div class="cover" style="--c:linear-gradient(135deg,#ffedd5,#fce7f3)"><div class="metric">60%<small>of order queries automated</small></div></div>
+        <div class="post-body">
+          <span class="post-cat">E-commerce</span>
+          <h3>Kartloom</h3>
+          <p>“Where is my order?” filled the inbox. The assistant now shares status in seconds.</p>
+          <p class="by">Founder, Kartloom</p>
+        </div>
+      </article>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -548,6 +614,43 @@ document.querySelectorAll(".lead-form").forEach(form => {
       button.disabled = false;
     }
   });
+});
+
+// Blog slider: arrows, dots and button state follow the scroll position
+document.querySelectorAll(".blog").forEach(sec => {
+  const track = sec.querySelector(".slider");
+  const cards = [...track.children];
+  const prev = sec.querySelector('[data-dir="-1"]');
+  const next = sec.querySelector('[data-dir="1"]');
+  const dots = sec.querySelector(".dots");
+  const step = () => cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+  const perView = () => Math.max(1, Math.round(track.clientWidth / step()));
+  const pages = () => Math.max(1, Math.ceil(cards.length / perView()));
+  const page = () => Math.round(track.scrollLeft / (step() * perView()));
+  const maxScroll = () => track.scrollWidth - track.clientWidth;
+
+  function buildDots() {
+    dots.innerHTML = "";
+    for (let i = 0; i < pages(); i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.tabIndex = -1;
+      b.addEventListener("click", () => track.scrollTo({ left: i * step() * perView() }));
+      dots.appendChild(b);
+    }
+    sync();
+  }
+  function sync() {
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft > maxScroll() - 4;
+    const cur = next.disabled ? pages() - 1 : page();
+    [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === cur));
+  }
+  prev.addEventListener("click", () => track.scrollBy({ left: -step() * perView() }));
+  next.addEventListener("click", () => track.scrollBy({ left: step() * perView() }));
+  track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+  addEventListener("resize", buildDots);
+  buildDots();
 });
 </script>
 </body>
